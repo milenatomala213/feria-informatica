@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Feria de Informática - Opiniones</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #b3e5fc; /* Celeste claro */
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      margin-bottom: 10px;
+      color: #0d47a1;
+    }
+    .card {
+      background: #1565c0; /* Azul */
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      margin: 20px auto;
+      width: 90%;
+      max-width: 500px;
+    }
+    textarea {
+      width: 90%;
+      height: 80px;
+      margin: 10px 0;
+      border-radius: 10px;
+      padding: 10px;
+      border: none;
+    }
+    button {
+      background: #e91e63; /* Rosa fuerte */
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      margin: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #f06292; /* Rosa más claro al pasar el mouse */
+    }
+    #comentarios {
+      text-align: left;
+      margin-top: 20px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    .comentario {
+      background: rgba(255,255,255,0.2);
+      padding: 10px;
+      border-radius: 10px;
+      margin: 5px 0;
+    }
+    .contador {
+      font-weight: bold;
+      margin-top: 10px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>✨ Feria de Informática ✨</h1>
+  <p style="color:#0d47a1;">Queremos saber tu opinión y si quieres unirte a la familia de <b>INFO</b>.</p>
+
+  <div class="card">
+    <h2>Deja tu comentario 📝</h2>
+    <textarea id="comentario" placeholder="Escribe aquí tu opinión..."></textarea><br>
+    <button onclick="guardarComentario()">Enviar</button>
+    <p class="contador">Número de comentarios: <span id="totalComentarios">0</span></p>
+  </div>
+
+  <div class="card">
+    <h2>¿Quieres unirte a la familia de INFO? 💻</h2>
+    <button onclick="unirse('si')">✅ Sí</button>
+    <button onclick="unirse('no')">❌ No</button>
+    <p class="contador">Votos Sí: <span id="totalSi">0</span></p>
+    <p class="contador">Votos No: <span id="totalNo">0</span></p>
+  </div>
+
+  <div class="card" id="comentarios">
+    <h2>Comentarios</h2>
+    <!-- Aquí se mostrarán los comentarios -->
+  </div>
+
+  <script>
+    let votosSi = 0;
+    let votosNo = 0;
+    let comentarios = 0;
+
+    function guardarComentario() {
+      let comentario = document.getElementById("comentario").value;
+      if(comentario.trim() !== ""){
+        let div = document.createElement("div");
+        div.className = "comentario";
+        div.textContent = comentario;
+        document.getElementById("comentarios").appendChild(div);
+        document.getElementById("comentario").value = "";
+        
+        comentarios++;
+        document.getElementById("totalComentarios").textContent = comentarios;
+      } else {
+        alert("Por favor escribe un comentario antes de enviar.");
+      }
+    }
+
+    function unirse(opcion) {
+      if(opcion === 'si'){
+        votosSi++;
+        document.getElementById("totalSi").textContent = votosSi;
+      } else if(opcion === 'no'){
+        votosNo++;
+        document.getElementById("totalNo").textContent = votosNo;
+      }
+    }
+  </script>
+
+</body>
+</html>
